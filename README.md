@@ -1,11 +1,12 @@
 # Total War: Shogun 1 Gold — Türkçe Yama ve Yerel Font Modu
 
-**Total War: Shogun 1 Gold** (ana oyun + *The Mongol Invasion* eklentisi) için **tam Türkçe karakter destekli (`Ç ç Ğ ğ İ ı Ö ö Ş ş Ü ü`)**, açık kaynaklı ve telif haklarına uygun Türkçe yama aracı.
+**Total War: Shogun 1 Gold** (ana oyun + *The Mongol Invasion* eklentisi) için **tam Türkçe karakter destekli (`Ç ç Ğ ğ İ ı Ö ö Ş ş Ü ü`)**, **ek program gerektirmeyen**, tek tıkla çalışan ve telif haklarına uygun Türkçe yama aracı.
 
 ![Türkçe Font Önizlemesi](docs/font_preview.png)
 
 ## Özellikler
 
+- **Tek Tıkla Kurulum (Sıfır Bağımlılık):** Node.js, Python veya internet bağlantısı **gerekmez.** Her Windows bilgisayarında hazır bulunan yerleşik PowerShell + .NET altyapısıyla birkaç saniyede çalışır.
 - **Kapsamlı Çeviri:** `Loc\Eng\` içindeki 21 aktif metin dosyasında toplam **6.973 benzersiz ifade** (**8.221 dosya girdisi**) Türkçeye çevrilmiştir:
   - Ana menü, arayüz, ayarlar, ipuçları ve çok oyunculu metinleri (`Frontend.txt`, `global.txt`)
   - Savaş arayüzü ve hava durumu mesajları (`Battle.txt`, `Weather.txt`)
@@ -16,31 +17,51 @@
   - Oyunun kullandığı **41 `MonoFont\*.bp8` bitmap font dosyasının tamamı** (`copper`, `copperb`, `machado`, `marchant` — tüm boyutlar) doğrudan bilgisayarınızdaki orijinal dosyalar üzerinden yerel olarak yamalanır.
   - `Ğ ğ İ ı Ş ş` harfleri her fontun kendi çizim kalınlığı ve yumuşatması (*anti-aliasing*) korunarak üretilir.
   - Küçük-büyük (*small-caps*) fontlarda (`copper*`, `copperb*`, `marchant*`) küçük `i` harfine tek nokta eklenip noktasız `ı` ile ayrılır; karma harfli `machado*` fontlarında küçük `i` korunup `ı` için nokta temizlenir.
-- **Telif Haklarına Uygun Mimari:** Bu repo **hiçbir orijinal oyun dosyası (`.exe`, `.dll`, `.bp8`, `.sl`, ses/video veya İngilizce kaynak metin) içermez.** Yama betikleri sadece kendi yasal oyun kopyanızdaki dosyaları yerel olarak yedekleyip günceller.
-- **Tek Tıkla Yedekleme & Geri Dönüş:** Kurulumdan önce orijinal dosyalarınız `<OyunKlasörü>\TurkishMod_Backup\` klasörüne otomatik yedeklenir; istediğiniz an `Ingilizceye_Don.bat` ile geri dönebilirsiniz.
+- **Telif Haklarına Uygun Mimari:** Bu repo **hiçbir orijinal oyun dosyası (`.exe`, `.dll`, `.bp8`, `.sl`, ses/video veya İngilizce kaynak metin) içermez.** Yama betiği yalnızca kendi yasal oyun kopyanızdaki dosyaları yerel olarak yedekleyip günceller.
+- **Otomatik Yedekleme & Geri Dönüş:** Kurulumdan önce orijinal dosyalarınız `<OyunKlasörü>\TurkishMod_Backup\` klasörüne otomatik yedeklenir; istediğiniz an `Ingilizceye_Don.bat` ile geri dönebilirsiniz.
 - **Güvenli ve Doğrulanmış:** Format belirteçleri (`%s`, `%d`, `%C`, `%G`, `%k`, `%%`), ses yolu dosyaları (`*.sl`, `LOC_LANGUAGE_SOUND`) ve `.bp8` motor blok sınırları (`≤ 8192` bayt) otomatik doğrulanır. Orijinal `changes.txt` içindeki tekil bir yazım hatası (`post_maintained_alliance_waffle`) da kurulum sırasında düzeltilir.
 
 ## Gereksinimler
 
-1. **Total War: Shogun 1 Gold** oyununun yasal bir kopyası (GOG sürümüyle test edildi).
-2. **Node.js 18+** ([nodejs.org](https://nodejs.org) — kurulum için tek harici gereksinim; ek `npm` paketi gerekmez).
+- **Windows 7 / 8 / 10 / 11** (yerleşik PowerShell & .NET Framework 4.x)
+- **Total War: Shogun 1 Gold** oyununun yasal bir kopyası (GOG sürümüyle test edildi).
+- **Ek program veya internet bağlantısı gerekmez!**
 
 ## Kurulum
 
-1. Bu repoyu ZIP olarak indirin ve bir klasöre çıkartın (veya `git clone` ile indirin).
-2. **`Turkce_Yamayi_Kur.bat`** dosyasına sağ tıklayıp **"Yönetici olarak çalıştır"** deyin.
-   *(Oyun `Program Files` altında değilse normal çift tıklamak da yeterlidir.)*
-3. Oyun klasörünüz (`ShogunM.exe`'nin bulunduğu yer) otomatik bulunursa onaylayın; farklı bir dizindeyse klasörü pencereye sürükleyip Enter'a basın.
-4. Betik sırasıyla:
-   - Orijinal `MonoFont\*.bp8` ve `Loc\Eng\*` dosyalarınızı yedekler,
-   - 41 fonta Türkçe karakterleri ekler,
-   - Türkçe metinleri **Windows-1254** kodlamasıyla uygular,
-   - Tüm dosyaları doğrular.
-5. Oyunu başlatıp Türkçe oynayabilirsiniz!
+> **Not:** İndirdiğiniz klasörü **masaüstüne veya istediğiniz herhangi bir yere** çıkartıp oradan çalıştırabilirsiniz; oyun klasörünün içine kopyalamanıza **gerek yoktur.**
+
+### Adım 1 — İndirin ve Klasöre Çıkartın
+1. Bu sayfanın sağ üstündeki yeşil **`Code`** butonuna tıklayın → **`Download ZIP`** seçeneğine basın.
+2. İndirdiğiniz ZIP dosyasına **sağ tıklayıp "Tümünü Ayıkla..."** diyerek masaüstüne çıkartın.  
+   *(Önemli: Kurulumu ZIP dosyasının içindeyken çalıştırmayın, önce mutlaka klasöre çıkartın.)*
+
+### Adım 2 — Kurulumu Başlatın
+1. Çıkarttığınız klasörü açın ve **`Turkce_Yamayi_Kur.bat`** dosyasına çift tıklayın.
+2. Ekrana mavi bir **Windows SmartScreen** uyarısı (*"Windows kişisel bilgisayarınızı korudu"*) çıkarsa: **`Ek bilgi`** → **`Yine de çalıştır`** seçeneğine tıklayın.
+3. Windows yönetici izni penceresi açılırsa **`Evet`** deyin (`Program Files` altındaki oyun klasörüne yazabilmek için gerekir).
+
+### Adım 3 — Oyun Klasörünü Seçin (Otomatik Bulma)
+Kurulum aracı masaüstünden çalışsa bile **oyunu bilgisayarınızda otomatik arar** (GOG Galaxy, Steam, Windows Kayıt Defteri ve yaygın kurulum klasörleri):
+
+- **Oyun otomatik bulunursa:** Siyah pencerede oyun klasörünün yolu görünür. Doğruysa onaylamak için sadece **`Enter`** tuşuna basın.
+- **Oyun farklı bir diskte / özel bir klasördeyse** (örn. `D:\Oyunlar\...`): Otomatik olarak bir **Klasör Seçme Penceresi** açılır. İçinde **`ShogunM.exe`** dosyasının bulunduğu oyun klasörünü seçip **`Tamam`** deyin.
+  - *Oyun klasörünün nerede olduğunu bilmiyorsanız:*
+    - **GOG Galaxy:** Oyuna sağ tık → *Kurulumu Yönet* → *Klasörü Göster*
+    - **Steam:** Oyuna sağ tık → *Yönet* → *Yerel dosyalara göz at*
+
+### Adım 4 — Tamamlandı!
+Kurulum yaklaşık **5 saniye** içinde biter ve sırasıyla:
+1. Orijinal `MonoFont\*.bp8` ve `Loc\Eng\*` dosyalarınızı otomatik yedekler,
+2. 41 font dosyasına Türkçe karakterleri (`Ç ç Ğ ğ İ ı Ö ö Ş ş Ü ü`) ekler,
+3. Tüm oyun metinlerini **Windows-1254** kodlamasıyla Türkçeye çevirir,
+4. Tüm dosyaları kontrol edip doğrular.
+
+Ekranda **`[BASARILI] Turkce yama kuruldu ve dogrulandi!`** yazısını gördüğünüzde herhangi bir tuşa basıp pencereyi kapatın ve oyunu başlatın!
 
 ## Kaldırma (Orijinal İngilizceye Dönüş)
 
-**`Ingilizceye_Don.bat`** dosyasını çalıştırın (oyun `Program Files` altındaysa yönetici olarak). `<OyunKlasörü>\TurkishMod_Backup\` içindeki orijinal dosyalarınız eksiksiz geri yüklenir.
+**`Ingilizceye_Don.bat`** dosyasına çift tıklayın (yönetici izni isterse **`Evet`** deyin). `<OyunKlasörü>\TurkishMod_Backup\` içine alınan orijinal dosyalarınız eksiksiz geri yüklenir.
 
 ## Teknik Notlar
 
@@ -54,12 +75,10 @@
 
 ```text
 shogun-total-war-turkce-yama/
-├── Turkce_Yamayi_Kur.bat      # Otomatik kurulum betiği
-├── Ingilizceye_Don.bat        # Orijinal İngilizceye dönüş betiği
+├── Turkce_Yamayi_Kur.bat      # Tek tıkla kurulum betiği (otomatik yönetici izni)
+├── Ingilizceye_Don.bat        # Tek tıkla orijinal İngilizceye dönüş betiği
 ├── scripts/
-│   ├── patch_fonts.js         # MonoFont .bp8 Türkçe glif yamalayıcı (0 bağımlılık)
-│   ├── apply_patch.js         # Windows-1254 metin yamalayıcı (0 bağımlılık)
-│   └── validate.js            # Bütünlük, kodlama ve font doğrulayıcı
+│   └── Patcher.ps1            # Sıfır bağımlılıklı PowerShell + C# font/metin yamalayıcı
 ├── translations/
 │   └── tr_patch.json          # Yalnızca Türkçe çeviri delta verisi (orijinal İngilizce metin yok)
 ├── docs/
