@@ -1,0 +1,44 @@
+# Oyun dosyalari (telif hakki geregi asla yuklemeyin)
+*.bp8
+*.Bp8
+*.exe
+*.dll
+*.icd
+*.wav
+*.mp3
+*.mpg
+*.sl
+*.dat
+*.tga
+*.Tga
+*.BIF
+*.bif
+*.Bof
+*.LBM
+*.3XX
+*.3xx
+*.TXX
+*.pdf
+Loc/
+MonoFont/
+TurkishMod_Backup/
+_test_game/
+
+# Gizli anahtarlar / ortam dosyalari
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+secrets.*
+
+# Node / Sistem / Editor
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
