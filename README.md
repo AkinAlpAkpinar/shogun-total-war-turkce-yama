@@ -27,7 +27,7 @@
 - **Total War: Shogun 1 Gold** oyununun yasal bir kopyası (GOG sürümüyle test edildi).
 - **Ek program veya internet bağlantısı gerekmez!**
 
-## Kurulum
+## Kurulum (Adım Adım)
 
 > **Not:** İndirdiğiniz klasörü **masaüstüne veya istediğiniz herhangi bir yere** çıkartıp oradan çalıştırabilirsiniz; oyun klasörünün içine kopyalamanıza **gerek yoktur.**
 
